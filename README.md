@@ -1,3 +1,64 @@
+> **Fork note.** This is my fork of [IsaacBurns7/Brand-Perception-and-Sentiment-Analysis](https://github.com/IsaacBurns7/Brand-Perception-and-Sentiment-Analysis), a team project built with several collaborators. I forked it so my work on it is visible on my profile. The original repository holds the full project and its complete history. This section covers the parts I built.
+
+# My contributions
+
+## Project in one paragraph
+
+The project analyzes how brands are perceived in text. It extracts brand mentions from news articles, models topics, classifies sentiment, and extracts aspect level opinions such as which feature of a product a sentence praises or criticizes. I worked on the sentiment modeling, the exploratory data analysis behind it, and the aspect based sentiment analysis (ABSA) module.
+
+## What I built
+
+### 1. Exploratory data analysis
+- Wrote a reusable EDA toolkit (`EDA/eda_utils.py`, later `notebooks/eda_helpers.py`) that produces consistent plots and text reports per dataset, so results from different datasets are not mixed together.
+- Analyzed the brand tweet dataset, a binary sentiment dataset, Sentiment140 and a Reddit comments set in separate notebooks, plus notebooks that compare datasets side by side. Looked at class balance, text length by class, top entities and hashtags, and TF-IDF feature distributions and correlations.
+
+### 2. Sentiment model training pipeline
+- Built a two stage training setup. Stage 1 pretrains on a large binary sentiment set. Stage 2 fine tunes on three class brand sentiment (negative, neutral, positive).
+- Wrote `prepare_datasets.py` to standardize five differently formatted sources into consistent stage 1, stage 2 and evaluation files.
+- Extended `train.py` to fine tune DistilBERT, RoBERTa, BERTweet and DeBERTa through one model factory, kept a TF-IDF plus logistic regression baseline, and added a `--save-steps` flag for step level checkpointing on long runs.
+- Evaluated on two held out sets: a 3,534 example test set and a separately labeled 516 example manual set from 2009.
+
+### 3. Aspect based sentiment analysis
+- Added the `models/absa/` module for aspect triplet extraction (aspect term, opinion term, sentiment) using the EMCGCN architecture through PyABSA, with training, evaluation and prediction entry points.
+- Wrote a converter that turns the MAMS dataset into the ASTE format the model expects, and assembled the integrated ABSA datasets (ACOS, APC, ASTE, ATEPC and others) the module trains on.
+- Added scripts to evaluate the ABSA model and to upload trained models.
+
+### 4. Evaluation and visuals
+- Wrote `scripts/generate_visuals.py`, which builds 13 figures from one metrics report: macro F1 and accuracy comparisons, per class F1, confusion matrices, precision and recall breakdowns, metric heatmaps and a model size versus F1 plot.
+
+## Results
+
+Macro F1 after stage 2 fine tuning, in percent:
+
+| Model | Parameters | Test set (n=3,534) | Manual set (n=516) |
+| --- | --- | --- | --- |
+| DistilBERT | about 67M | 80.1 | 76.3 |
+| RoBERTa | about 125M | 80.1 | 78.0 |
+| BERTweet | about 135M | 73.8 | 64.9 |
+
+<p align="center">
+  <img src="visuals/01_macro_f1_comparison.png" width="48%" alt="Macro F1 for all models on both test sets">
+  <img src="visuals/13_model_size_vs_f1.png" width="48%" alt="Model size versus macro F1">
+</p>
+
+What the results show:
+- DistilBERT matches RoBERTa on the larger test set with roughly half the parameters, so the smaller model is the better cost to accuracy choice there.
+- RoBERTa generalizes better to the independently labeled manual set, by 1.7 points of macro F1.
+- BERTweet, despite being pretrained on tweets, was the weakest model in this setup and fell furthest on the manual set.
+- The neutral class is the hardest for every model. For RoBERTa on the larger test set, about 74% of neutral examples are classified correctly versus 82% for negative and 85% for positive, with neutral errors split between the other two classes.
+
+<p align="center">
+  <img src="visuals/06_confusion_matrix_roberta_sa.png" width="48%" alt="RoBERTa confusion matrix on the test set">
+  <img src="visuals/11_all_metrics_heatmap_sa.png" width="48%" alt="All metrics heatmap on the test set">
+</p>
+
+## Tools
+Python, PyTorch, Hugging Face Transformers, scikit-learn, PyABSA, pandas, matplotlib, seaborn, Jupyter.
+
+## Running it
+See the original project README below for setup and usage.
+
+---
 # Brand perception and sentiment analysis
 
 Baseline **TF-IDF + logistic regression** sentiment models for brand-directed tweets, with optional **Hugging Face** backends (DistilBERT, BERTweet) for experiments defined in `models/sentiment/model_factory.py`.
