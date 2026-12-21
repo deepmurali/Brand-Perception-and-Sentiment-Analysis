@@ -25,6 +25,8 @@ The project analyzes how brands are perceived in text. It extracts brand mention
 
 ### 4. Topic modeling
 - Helped with the topic modeling component, which groups news articles into themes using LDA and BERTopic. The code lives in `models/Topic-Modeling/`.
+- Ran and tuned the LDA and BERTopic models, comparing settings to find configurations that produce coherent topics.
+- Evaluated topic quality for both approaches, using the evaluation scripts in the same folder (`LDA_evaluate.py`, `bertopic_evaluate.py`).
 
 ### 5. Evaluation and visuals
 - Wrote `scripts/generate_visuals.py`, which builds 13 figures from one metrics report: macro F1 and accuracy comparisons, per class F1, confusion matrices, precision and recall breakdowns, metric heatmaps and a model size versus F1 plot.
