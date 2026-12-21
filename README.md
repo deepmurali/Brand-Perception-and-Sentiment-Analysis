@@ -4,7 +4,7 @@
 
 ## Project in one paragraph
 
-The project analyzes how brands are perceived in text. It extracts brand mentions from news articles, models topics, classifies sentiment, and extracts aspect level opinions such as which feature of a product a sentence praises or criticizes. I worked on the sentiment modeling, the exploratory data analysis behind it, and the aspect based sentiment analysis (ABSA) module.
+The project analyzes how brands are perceived in text. It extracts brand mentions from news articles, models topics, classifies sentiment, and extracts aspect level opinions such as which feature of a product a sentence praises or criticizes. I worked on the sentiment modeling, the exploratory data analysis behind it, the aspect based sentiment analysis (ABSA) module, and I helped with the topic modeling.
 
 ## What I built
 
@@ -23,7 +23,10 @@ The project analyzes how brands are perceived in text. It extracts brand mention
 - Wrote a converter that turns the MAMS dataset into the ASTE format the model expects, and assembled the integrated ABSA datasets (ACOS, APC, ASTE, ATEPC and others) the module trains on.
 - Added scripts to evaluate the ABSA model and to upload trained models.
 
-### 4. Evaluation and visuals
+### 4. Topic modeling
+- Helped with the topic modeling component, which groups news articles into themes using LDA and BERTopic. The code lives in `models/Topic-Modeling/`.
+
+### 5. Evaluation and visuals
 - Wrote `scripts/generate_visuals.py`, which builds 13 figures from one metrics report: macro F1 and accuracy comparisons, per class F1, confusion matrices, precision and recall breakdowns, metric heatmaps and a model size versus F1 plot.
 
 ## Results
